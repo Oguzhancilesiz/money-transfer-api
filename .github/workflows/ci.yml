@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      # Fails on compiler warnings and on packages with known vulnerabilities.
+      - run: dotnet build -c Release
+      - run: dotnet format --no-restore --verify-no-changes
+      # Starts a real SQL Server with Testcontainers.
+      - run: dotnet test -c Release --no-build
+      - name: Check that the migrations match the model
+        run: |
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --no-build --configuration Release \
+            -p src/MoneyTransfer.Infrastructure -s src/MoneyTransfer.Api
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          ConnectionStrings__Banking: Server=unused;Database=unused
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the API and the database, then run the demo
+        run: |
+          echo "MSSQL_SA_PASSWORD=$(cat /proc/sys/kernel/random/uuid)-Aa1" > .env
+          docker compose up --build --detach
+          ./demo.sh
+      - name: Logs
+        if: failure()
+        run: docker compose logs
