@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para transferi denemesi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Para transferi denemesi</h1>
+    <button id="restart" class="quiet">Baştan başla</button>
+  </header>
+  <p class="note">Hesaplar ve paralar uydurma. İstediğini dene, bir şey bozulmaz.</p>
+
+  <section class="accounts" aria-live="polite">
+    <article><h2>Ayşe</h2><p class="balance" id="balance-ayse">…</p><p class="iban" id="iban-ayse"></p></article>
+    <span class="arrow" aria-hidden="true">→</span>
+    <article><h2>Mehmet</h2><p class="balance" id="balance-mehmet">…</p><p class="iban" id="iban-mehmet"></p></article>
+  </section>
+
+  <form id="send">
+    <label for="amount">Ayşe, Mehmet'e kaç TL göndersin?</label>
+    <div class="row">
+      <input id="amount" type="number" min="0.01" step="0.01" value="100" inputmode="decimal" required>
+      <button>Gönder</button>
+    </div>
+  </form>
+
+  <section>
+    <h2>Sistemi zorla</h2>
+    <div class="tests">
+      <button id="repeat" class="test"><b>Aynı isteği 3 kez gönder</b><span>İnternet koptu, uygulama tekrar denedi gibi</span></button>
+      <button id="storm" class="test"><b>Aynı anda 50 istek gönder</b><span>Hepsi aynı parayı harcamaya çalışır</span></button>
+      <button id="audit" class="test"><b>Hesapları denetle</b><span>Bütün bakiyeler defterle karşılaştırılır</span></button>
+    </div>
+  </section>
+
+  <section id="result" role="status" hidden><h2 id="result-title"></h2><p id="result-text"></p></section>
+
+  <section>
+    <h2>Ayşe'nin hesap hareketleri</h2>
+    <table><thead><tr><th>İşlem</th><th>Tutar</th><th>Kalan</th></tr></thead><tbody id="statement"></tbody></table>
+  </section>
+
+  <footer><a href="docs">API dokümantasyonu</a> · <a href="https://github.com/Oguzhancilesiz/money-transfer-api">Kaynak kod</a></footer>
+</main>
+</body>
+</html>

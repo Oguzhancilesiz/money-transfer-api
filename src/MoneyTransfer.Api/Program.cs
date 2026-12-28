@@ -68,6 +68,7 @@ api.MapGet("/reconciliation", (ReconciliationService service, CancellationToken 
 
 if (app.Environment.IsDevelopment())
 {
+    app.UseFileServer(); // The demo page in wwwroot
     app.MapDevTokenEndpoint();
     app.MapOpenApi();
     app.MapScalarApiReference("/docs");

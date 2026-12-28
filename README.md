@@ -53,7 +53,7 @@ docker compose up --build -d
 ./demo.sh                   # tüm akışı uçtan uca gösterir
 ```
 
-API dokümantasyonu: <http://localhost:8080/docs>
+Tıklayarak denemek için: <http://localhost:8080> · API dokümantasyonu: <http://localhost:8080/docs>
 
 `demo.sh` çıktısından bir bölüm. Aynı istek üç kez gönderiliyor, para bir kez gidiyor:
 

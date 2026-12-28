@@ -53,7 +53,7 @@ docker compose up --build -d
 ./demo.sh                   # shows the whole flow end to end
 ```
 
-API documentation: <http://localhost:8080/docs>
+Demo page to click through (in Turkish): <http://localhost:8080> · API documentation: <http://localhost:8080/docs>
 
 Part of the output of `demo.sh`. The same request is sent three times and the money moves once:
 

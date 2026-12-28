@@ -123,9 +123,10 @@ public class SecurityAndValidationTests(BankFixture bank)
     }
 
     [Fact]
-    public async Task Health_endpoints_answer()
+    public async Task Demo_page_and_health_endpoints_answer()
     {
         using var client = bank.Anonymous();
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health/live")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health/ready")).StatusCode);
     }
