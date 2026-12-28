@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MoneyTransfer.Api/MoneyTransfer.Api.csproj" />
+    <Project Path="src/MoneyTransfer.Domain/MoneyTransfer.Domain.csproj" />
+    <Project Path="src/MoneyTransfer.Infrastructure/MoneyTransfer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MoneyTransfer.IntegrationTests/MoneyTransfer.IntegrationTests.csproj" />
+    <Project Path="tests/MoneyTransfer.UnitTests/MoneyTransfer.UnitTests.csproj" />
+  </Folder>
+</Solution>
