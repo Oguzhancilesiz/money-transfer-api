@@ -5,6 +5,10 @@ updates:
     schedule: { interval: monthly }
     groups:
       all: { patterns: ["*"] }
+    ignore:
+      # Stay on the .NET 10 LTS packages. Moving to a new .NET version is a deliberate step.
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
